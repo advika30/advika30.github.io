@@ -60,6 +60,15 @@ window.portfolioData = {
   ],
   projects: [
     {
+      name: "Bosch Product Assistant", label: "LangChain product catalog assistant", category: "AI systems", year: "2026",
+      description: "A LangChain agent that searches a mock Bosch product catalog using structured filters and answers product, compatibility, and replacement questions.",
+      outcome: "Combines typed catalog tools, SQLite retrieval, clarification behavior, and repeatable answer evaluations in a Streamlit demo.",
+      stack: ["Python", "LangChain", "LangGraph", "SQLite", "Streamlit", "Pydantic"],
+      note: "Demo catalog only · retailer listings are not live inventory",
+      url: "https://github.com/advika30/bosch-product-assistant",
+      demoUrl: "https://github.com/advika30/bosch-product-assistant/blob/main/bosch-assistant-demo.mp4"
+    },
+    {
       name: "ClauseScan", label: "AI-powered contract risk intelligence", category: "AI systems", year: "2025",
       description: "A Streamlit tool that detects and classifies contract clauses, assesses legal risk, and creates concise summaries, with a companion user management dashboard.",
       outcome: "Turns uploaded contracts into structured clause insights, risk ratings, and exportable reports.",
