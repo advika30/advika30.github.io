@@ -34,7 +34,7 @@
         <div class="project-topline"><span>${escapeHtml(p.category.toUpperCase())} · ${escapeHtml(p.year)}</span><span class="project-index">0${i + 1}</span></div>
         <h3>${escapeHtml(p.name)}</h3><p class="project-subtitle">${escapeHtml(p.label)}</p>
         <p class="project-description">${escapeHtml(p.description)}</p>
-        <p class="project-outcome">${escapeHtml(p.outcome)}</p><div class="project-spacer"></div>
+        <p class="project-outcome">${escapeHtml(p.outcome)}</p>${p.videoUrl ? `<video controls controlsList="nodownload" playsinline preload="metadata" aria-label="${escapeHtml(p.name)} demo" style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin:12px 0 18px;background:#122d2e;border-radius:3px"><source src="${escapeHtml(p.videoUrl)}" type="video/mp4"></video>` : ""}<div class="project-spacer"></div>
         <div class="project-tags">${p.stack.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>
         <p class="project-note">${escapeHtml(p.note)}</p>
         ${p.demoUrl || p.url ? `<div class="project-actions">${p.demoUrl ? `<a class="project-action project-action-primary" href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noreferrer">View demo <span>↗</span></a>` : ""}${p.url ? `<a class="project-action" href="${escapeHtml(p.url)}" target="_blank" rel="noreferrer">View project <span>↗</span></a>` : ""}</div>` : ""}
