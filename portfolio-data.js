@@ -66,7 +66,7 @@ window.portfolioData = {
       stack: ["Python", "LangChain", "LangGraph", "SQLite", "Streamlit", "Pydantic"],
       note: "Demo catalog only · retailer listings are not live inventory",
       url: "https://github.com/advika30/bosch-product-assistant",
-      demoUrl: "https://github.com/advika30/bosch-product-assistant/blob/main/bosch-assistant-demo.mp4"
+      demoUrl: "https://raw.githubusercontent.com/advika30/bosch-product-assistant/refs/heads/main/bosch-assistant-demo.mp4"
     },
     {
       name: "ClauseScan", label: "AI-powered contract risk intelligence", category: "AI systems", year: "2025",
