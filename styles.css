@@ -406,10 +406,21 @@ html[data-theme="dark"] .recognition-section{
     radial-gradient(2px 2px at 78% 93%,#85d9c8 95%,transparent),
     linear-gradient(14deg,transparent 48%,#76b8ad44 49%,transparent 50%);
 }
-.education-details{position:relative;isolation:isolate}
-.education-details::before{
-  content:"";position:absolute;inset:-16px 8% -16px 12%;z-index:-1;pointer-events:none;
-  border:1px solid #73bfb64d;border-radius:50%;transform:rotate(-8deg);
+/* Education card */
+.education-details{position:relative;isolation:isolate;border:0}
+.education-card{
+  border:1px solid var(--space-line);border-left:3px solid #62bdae;
+  border-radius:12px;background:var(--space-panel);padding:24px;
+  gap:14px;align-items:start;
+}
+.education-card h3{font-size:18px;line-height:1.4}
+.education-card p{font-size:14px;line-height:1.6}
+.education-card .education-dates{font-size:11px;line-height:1.5}
+.education-result{border-radius:20px;padding:7px 11px;font-size:11px}
+@media(max-width:600px){
+  .education-card{padding:18px}
+  .education-card h3{font-size:16px}
+  .education-card .education-dates{font-size:10px}
 }
 @media(max-width:800px){
   .experience-list::before{left:calc(16% - 8px)}

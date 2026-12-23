@@ -18,11 +18,14 @@ window.portfolioData = {
       company: "DevRev", logo: "devrev", title: "Member of Technical Staff", place: "Bengaluru, India", dates: "Nov 2025 — Present", current: true,
       summary: "Building production systems for meeting intelligence and customer communication.",
       highlights: [
-        "Designed and shipped the Meetings Export API end to end, giving 250+ salespeople self-serve asynchronous exports for up to 50K meetings.",
-        "Traced large-organization endpoint failures to MongoDB query planning; selected optimal indexes to cut a 30s+ timeout to 24ms and eliminate recurring 500 errors.",
-        "Built deterministic-first meeting-to-opportunity matching with an LLM fallback, avoiding model calls for 80% of 10K+ production meetings.",
-        "Created a transcript-to-article pipeline that backfilled 20K+ meetings into searchable knowledge; shipped the Granola connector, syncing 100+ meetings daily.",
-        "Led migration of legacy email tracking to a unified chat-based model, integrating 800K+ records and retiring deprecated gateway APIs."
+        "Built the asynchronous Meetings Export API for 250+ salespeople to export up to 50K meetings as CSV or JSON, using Temporal and cursor-based scanning.",
+        "Resolved MongoDB meeting-query timeouts across ~90 organizations. Partial compound indexes cut date-filtered queries from 30s+ to under 5ms; a broad organization scan reached 24ms.",
+        "Migrated 800K+ legacy emails into a unified timeline with batched, rerun-safe Go processing and stable source keys.",
+        "Moved 20K+ meeting transcripts into private, searchable Articles linked to meetings, preserving source JSON and adding retries and rerun checks.",
+        "Built the Granola integration from scratch with webhooks and a four-hour sync for late transcripts, supporting 100+ meetings daily without duplicates.",
+        "Built the AmpUp integration to map 62+ meeting-quality metrics into DevRev conversations and dashboards. Fixed an empty-dashboard issue.",
+        "Improved GoodMeetings ingestion for 500 MB+ recordings through direct S3 streaming, higher limits and clear errors. Added versioned transcripts with speaker separation.",
+        "Built webhook-triggered meeting-to-deal matching using account, email and domain signals with an LLM fallback. Reached ~70–80% matching accuracy across 10K+ meetings, with low-confidence cases sent to account executives for review."
       ],
       tags: ["Go", "MongoDB", "Distributed systems", "APIs", "LLMs", "Production systems"]
     },
@@ -51,7 +54,7 @@ window.portfolioData = {
     school: "M.S. Ramaiah Institute of Technology", degree: "B.E. in Computer Science · AI & ML", dates: "Dec 2021 — Jun 2025", result: "CGPA 9.36"
   }],
   achievements: [
-    { number: "Top 100", title: "JPMorgan Chase Code for Good 2024", detail: "Finalist in the global hackathon, recognized among the top 100 students worldwide.", url: "https://lnkd.in/p/dxz3kfcz", linkLabel: "Read the LinkedIn post" },
+    { number: "Top 100", title: "JPMorgan Chase Code for Good 2024", detail: "Finalist in the global hackathon, recognized among the top 100 students nationwide.", url: "https://lnkd.in/p/dxz3kfcz", linkLabel: "Read the LinkedIn post" },
     { number: "Best project", title: "RIT Alumni Association", detail: "Awarded for ClauseScan, an AI-powered risk intelligence platform." },
     { number: "Top 25", title: "HPE Catch Them Young (CTY) Program", detail: "Chosen as one of my college’s top 25 students for HPE’s Catch Them Young program.", url: "https://medium.com/@advikag3009/how-i-got-into-hpes-catch-them-young-cty-program-and-why-you-should-too-e642ca4cb769" },
     { number: "SIH ’23", title: "Smart India Hackathon", detail: "Built a GAN-based desmoking and defogging system for a challenge under the Ministry of Defence theme." },
@@ -96,8 +99,8 @@ window.portfolioData = {
   ],
   skills: [
     { group: "Languages", items: ["Python", "Go", "C++", "SQL", "Java", "C"] },
-    { group: "Backend", items: ["REST APIs", "gRPC", "Microservices", "API design"] },
-    { group: "Data & cloud", items: ["MongoDB", "MySQL", "AWS Bedrock", "CloudWatch", "Vertex AI", "Docker", "Linux", "Git"] },
-    { group: "AI & ML", items: ["LLMs", "AI agents", "RAG", "LangChain", "PyTorch", "TensorFlow", "Transformers", "NLP", "Scikit-learn"] }
+    { group: "Backend", items: ["REST APIs", "gRPC", "Microservices", "Distributed systems", "Temporal", "Webhooks", "API design", "Workflow automation"] },
+    { group: "Data & cloud", items: ["MongoDB", "MySQL", "SQLite", "Indexing", "Cursor pagination", "AWS", "Google Cloud", "CloudWatch", "Docker", "Linux", "Git"] },
+    { group: "AI & ML", items: ["LLMs", "AI agents", "RAG", "LangChain", "LangGraph", "Pydantic", "AWS Bedrock", "Vertex AI", "PyTorch", "TensorFlow", "Transformers", "NLP", "Scikit-learn"] }
   ]
 };
