@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=planet-v1">
-  <script src="portfolio-data.js?v=planet-v1" defer></script>
-  <script src="site.js?v=planet-v1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=orbit-path-v2">
+  <script src="portfolio-data.js?v=orbit-path-v2" defer></script>
+  <script src="site.js?v=orbit-path-v2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,14 +38,43 @@
         <p class="hero-intro">I’m Advika, an engineer who builds reliable software and practical AI. I turn messy, real-world problems into tools people can trust.</p>
         <div class="hero-social"><a class="social-card" href="https://github.com/advika30" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6.1 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1 .8 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span><b>↗</b></a><a class="social-card" href="https://www.linkedin.com/in/advikagupta30" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 7.8H1.8v14.4h3.4V7.8ZM3.5 1.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM22.2 13.9c0-4.3-2.3-6.3-5.4-6.3a4.7 4.7 0 0 0-4.2 2.3V7.8H9.2v14.4h3.4v-7.1c0-1.9.4-3.8 2.8-3.8s2.4 2.2 2.4 3.9v7h3.4v-8.3Z"/></svg><span>LinkedIn</span><b>↗</b></a><a class="social-card" href="mailto:advikag3009@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z"/><path d="m4 7 8 6 8-6"/></svg><span>Email</span><b>↗</b></a></div>
       </div>
-      <div class="hero-visual planetary-system" aria-label="Portrait and section navigation">
+      <div class="hero-visual planetary-system">
         <div class="visual-grid" aria-hidden="true"></div>
-        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="orbit orbit-three" aria-hidden="true"></div>
-        <div class="portrait-placeholder"><img src="advika-portrait.jpg?v=portrait-v1" alt="Portrait of Advika Gupta"></div>
-        <a class="planet-link planet-about" href="#about"><span class="planet-ball" aria-hidden="true"></span><span class="planet-label">About</span></a>
-        <a class="planet-link planet-experience" href="#experience"><span class="planet-ball" aria-hidden="true"></span><span class="planet-label">Experience</span></a>
-        <a class="planet-link planet-projects" href="#projects"><span class="planet-ball" aria-hidden="true"></span><span class="planet-label">Projects</span></a>
-        <a class="planet-link planet-recognition" href="#recognition"><span class="planet-ball" aria-hidden="true"></span><span class="planet-label">Recognition</span></a>
+        <svg class="orbit-map" viewBox="0 0 520 460" role="group" aria-label="Planet navigation">
+          <defs>
+            <clipPath id="portrait-clip"><circle cx="260" cy="210" r="78"/></clipPath>
+            <radialGradient id="planet-teal" cx="30%" cy="25%"><stop stop-color="#b5ffe7"/><stop offset=".55" stop-color="#2d9d91"/><stop offset="1" stop-color="#15545a"/></radialGradient>
+            <radialGradient id="planet-violet" cx="30%" cy="25%"><stop stop-color="#e5c6ff"/><stop offset=".55" stop-color="#8769ca"/><stop offset="1" stop-color="#473274"/></radialGradient>
+            <radialGradient id="planet-amber" cx="30%" cy="25%"><stop stop-color="#ffd5a2"/><stop offset=".55" stop-color="#bd7555"/><stop offset="1" stop-color="#663c50"/></radialGradient>
+            <radialGradient id="planet-blue" cx="30%" cy="25%"><stop stop-color="#b2dcff"/><stop offset=".55" stop-color="#5089d0"/><stop offset="1" stop-color="#253d78"/></radialGradient>
+          </defs>
+          <g class="orbit-tracks" aria-hidden="true">
+            <ellipse data-track="0" cx="260" cy="210" rx="207" ry="151"/>
+            <ellipse data-track="1" cx="260" cy="210" rx="177" ry="126"/>
+            <ellipse data-track="2" cx="260" cy="210" rx="143" ry="101"/>
+          </g>
+          <circle class="portrait-glow" cx="260" cy="210" r="85" aria-hidden="true"/>
+          <image href="advika-portrait.jpg?v=portrait-v1" x="182" y="132" width="156" height="156" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" aria-label="Portrait of Advika Gupta"/>
+          <circle class="portrait-outline" cx="260" cy="210" r="78" aria-hidden="true"/>
+          <g class="planet-nodes">
+            <a class="orbit-node" href="#about" data-ring="0" data-phase="205" data-speed=".026" aria-label="About">
+              <circle class="planet-hit" r="23"/><circle r="12" fill="url(#planet-teal)"/>
+              <g class="orbit-label" transform="translate(0 25)"><rect x="-25" y="-10" width="50" height="20" rx="10"/><text y="4">About</text></g>
+            </a>
+            <a class="orbit-node" href="#experience" data-ring="0" data-phase="325" data-speed=".026" aria-label="Experience">
+              <circle class="planet-hit" r="23"/><circle r="12" fill="url(#planet-violet)"/>
+              <g class="orbit-label" transform="translate(0 25)"><rect x="-38" y="-10" width="76" height="20" rx="10"/><text y="4">Experience</text></g>
+            </a>
+            <a class="orbit-node" href="#projects" data-ring="1" data-phase="40" data-speed="-.032" aria-label="Projects">
+              <circle class="planet-hit" r="23"/><circle r="12" fill="url(#planet-amber)"/>
+              <g class="orbit-label" transform="translate(0 25)"><rect x="-30" y="-10" width="60" height="20" rx="10"/><text y="4">Projects</text></g>
+            </a>
+            <a class="orbit-node" href="#recognition" data-ring="1" data-phase="145" data-speed="-.032" aria-label="Recognition">
+              <circle class="planet-hit" r="23"/><circle r="12" fill="url(#planet-blue)"/>
+              <g class="orbit-label" transform="translate(0 25)"><rect x="-42" y="-10" width="84" height="20" rx="10"/><text y="4">Recognition</text></g>
+            </a>
+          </g>
+        </svg>
       </div>
       <a class="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><b>↓</b></a>
     </section>
@@ -91,7 +120,12 @@
     <section class="recognition-section" id="recognition">
       <div class="section-wrap">
         <div class="section-kicker"><span>05 / RECOGNITION & COMMUNITY</span><span class="kicker-line"></span></div>
-        <div class="recognition-heading"><p class="eyebrow">GOOD WORK, SHARED</p><h2>Milestones worth<br>remembering<span class="heading-dot">.</span></h2><p>Some moments that remind me why building with intention matters.</p></div>
+        <div class="recognition-heading">
+          <svg class="constellation" viewBox="0 0 260 120" aria-hidden="true">
+            <path d="M12 85 L56 32 L105 58 L150 17 L197 48 L246 21 M105 58 L132 103 L197 48" fill="none"/>
+            <g><circle cx="12" cy="85" r="3"/><circle cx="56" cy="32" r="4"/><circle cx="105" cy="58" r="3"/><circle cx="150" cy="17" r="4"/><circle cx="197" cy="48" r="3"/><circle cx="246" cy="21" r="4"/><circle cx="132" cy="103" r="3"/></g>
+          </svg>
+          <p class="eyebrow">GOOD WORK, SHARED</p><h2>Milestones worth<br>remembering<span class="heading-dot">.</span></h2><p>Some moments that remind me why building with intention matters.</p></div>
         <div class="achievement-grid" id="achievement-grid"></div>
       </div>
     </section>

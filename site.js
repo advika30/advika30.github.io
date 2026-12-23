@@ -15,6 +15,50 @@
     try { localStorage.setItem("portfolio-theme", next); } catch {}
     syncTheme();
   });
+  // Move each planet along its ellipse while the ellipse itself rotates.
+  const map = document.querySelector(".orbit-map");
+  if (map) {
+    const tracks = [...map.querySelectorAll("[data-track]")];
+    const nodes = [...map.querySelectorAll(".orbit-node")];
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let elapsed = 0, last = 0, frame = 0, focused = false, hovered = false;
+    const rotations = [-24, 30, -12];
+    const draw = () => {
+      tracks.forEach((track, i) => {
+        const rotation = rotations[i] + elapsed * (i === 1 ? -2 : 2.5);
+        track.setAttribute("transform", `rotate(${rotation} 260 210)`);
+      });
+      nodes.forEach(node => {
+        const i = Number(node.dataset.ring), track = tracks[i];
+        const angle = (Number(node.dataset.phase) + elapsed * Number(node.dataset.speed) * 180 / Math.PI) * Math.PI / 180;
+        const rotation = (rotations[i] + elapsed * (i === 1 ? -2 : 2.5)) * Math.PI / 180;
+        const x = Number(track.getAttribute("rx")) * Math.cos(angle);
+        const y = Number(track.getAttribute("ry")) * Math.sin(angle);
+        const px = 260 + x * Math.cos(rotation) - y * Math.sin(rotation);
+        const py = 210 + x * Math.sin(rotation) + y * Math.cos(rotation);
+        node.setAttribute("transform", `translate(${px} ${py})`);
+      });
+    };
+    const tick = time => {
+      frame = 0;
+      if (last && !focused && !hovered && !document.hidden) elapsed += Math.min((time - last) / 1000, .1);
+      last = time;
+      draw();
+      if (!motion.matches && !document.hidden) frame = requestAnimationFrame(tick);
+    };
+    const resume = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0; last = 0; draw();
+      if (!motion.matches && !document.hidden) frame = requestAnimationFrame(tick);
+    };
+    map.addEventListener("focusin", () => { focused = true; });
+    map.addEventListener("focusout", event => { focused = map.contains(event.relatedTarget); });
+    map.addEventListener("pointerenter", () => { hovered = true; });
+    map.addEventListener("pointerleave", () => { hovered = false; });
+    motion.addEventListener("change", resume);
+    document.addEventListener("visibilitychange", resume);
+    resume();
+  }
   const d = window.portfolioData;
   const $ = (selector, root = document) => root.querySelector(selector);
   const escapeHtml = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
