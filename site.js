@@ -1,4 +1,20 @@
 (() => {
+  const themeToggle = document.querySelector(".theme-toggle");
+  const syncTheme = () => {
+    const light = document.documentElement.dataset.theme === "light";
+    themeToggle.setAttribute("aria-pressed", String(light));
+    themeToggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    themeToggle.querySelector(".theme-icon").textContent = light ? "☾" : "☀";
+    themeToggle.querySelector(".theme-label").textContent = light ? "Dark" : "Light";
+    document.querySelector('meta[name="theme-color"]').content = light ? "#f2f6fc" : "#080f20";
+  };
+  syncTheme();
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("portfolio-theme", next); } catch {}
+    syncTheme();
+  });
   const d = window.portfolioData;
   const $ = (selector, root = document) => root.querySelector(selector);
   const escapeHtml = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

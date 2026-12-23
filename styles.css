@@ -264,3 +264,100 @@ body{font-size:16px}
   .impact-section::before,.impact-section::after,.recognition-section::before,.recognition-section::after{animation:none}
   .project-card:hover .project-index::before{animation:none}
 }
+
+/* Planet theme. The original light palette remains available with the header toggle. */
+:root{
+  color-scheme:light;
+  --space-bg:#f7f8f5;--space-ink:#173b3b;--space-accent:#227e75;
+  --space-line:#b7d2ca;--space-panel:#e1eee9;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e6edf8;--muted:#adbed4;--teal:#75ddcb;--deep:#102737;
+  --paper:#090f20;--white:#15243a;--line:#2a3b54;
+  --space-bg:#090f20;--space-ink:#e6edf8;--space-accent:#75ddcb;
+  --space-line:#34536c;--space-panel:#15243a;
+}
+html[data-theme="dark"] body{
+  background:radial-gradient(ellipse at 85% 5%,#192741 0%,transparent 28%),var(--paper);
+  color:var(--ink);
+}
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--space-line);border-radius:24px;padding:8px 12px;
+  color:var(--space-ink);background:var(--space-panel);font:600 12px var(--sans);cursor:pointer;
+}
+.theme-icon{font-size:16px;line-height:1}
+.theme-toggle:hover{border-color:var(--space-accent)}
+.site-header{gap:16px}
+html[data-theme="dark"] .site-header{background:rgba(9,15,32,.94);border-color:var(--line)}
+html[data-theme="dark"] .main-nav,html[data-theme="dark"] .header-cta{color:#c8d5e7}
+html[data-theme="dark"] .header-cta{border-color:#3b516b}
+html[data-theme="dark"] .main-nav a:hover,html[data-theme="dark"] .main-nav a[aria-current="location"]{color:#84e4d5}
+html[data-theme="dark"] .availability{background:#142a36;border-color:#294652;color:#bbd9d4}
+html[data-theme="dark"] .pulse{box-shadow:0 0 0 4px #23463f}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .intro-content h2,html[data-theme="dark"] .section-heading-row h2,html[data-theme="dark"] .education-layout h2,html[data-theme="dark"] .recognition-heading h2{color:#eaf1fc}
+html[data-theme="dark"] .hero h1 em,html[data-theme="dark"] .intro-content h2 span,html[data-theme="dark"] .education-layout h2 span{color:#76d8c6}
+html[data-theme="dark"] .hero-intro,html[data-theme="dark"] .intro-body p,html[data-theme="dark"] .experience-summary,html[data-theme="dark"] .experience-highlights,html[data-theme="dark"] .project-description,html[data-theme="dark"] .achievement-card p{color:#b8c8dc}
+html[data-theme="dark"] .hero-social .social-card{background:#14243a;color:#d6e5f3;border-color:#334961}
+.social-card[href^="mailto:"] svg{fill:none;stroke:currentColor;stroke-width:1.7}
+html[data-theme="dark"] .hero-social .social-card:hover{background:#20354c;border-color:#63bdae}
+html[data-theme="dark"] .intro-band,html[data-theme="dark"] .projects-section,html[data-theme="dark"] .recognition-section{background:#101b2e}
+html[data-theme="dark"] .project-card,html[data-theme="dark"] .achievement-card,html[data-theme="dark"] .education-card{background:#152238;border-color:#2b3c55;color:#e1ebf8}
+html[data-theme="dark"] .project-subtitle,html[data-theme="dark"] .experience-company,html[data-theme="dark"] .achievement-link,html[data-theme="dark"] .skill-group h3,html[data-theme="dark"] .achievement-number,html[data-theme="dark"] .impact-number,html[data-theme="dark"] .impact-number span,html[data-theme="dark"] .impact-insight{color:#79d6c4}
+html[data-theme="dark"] .experience-role h3{color:#e6edf8}
+html[data-theme="dark"] .experience-date,html[data-theme="dark"] .experience-place,html[data-theme="dark"] .section-aside,html[data-theme="dark"] .section-kicker,html[data-theme="dark"] .impact-label,html[data-theme="dark"] .impact-note,html[data-theme="dark"] .impact-card p,html[data-theme="dark"] .project-toolbar>p,html[data-theme="dark"] .project-note,html[data-theme="dark"] .education-note,html[data-theme="dark"] .recognition-heading>p:last-child,html[data-theme="dark"] .education-card p{color:#a6b8cf}
+html[data-theme="dark"] .tag,html[data-theme="dark"] .experience-tags .tag,html[data-theme="dark"] .skill-chip,html[data-theme="dark"] .education-result,html[data-theme="dark"] .current-tag{background:#1a3040;border-color:#304b58;color:#9bd9cd}
+html[data-theme="dark"] .project-outcome{color:#b3c9d8;border-color:#5db6a6}
+html[data-theme="dark"] .project-action,html[data-theme="dark"] .filter-button.active,html[data-theme="dark"] .filter-button:hover{background:#20324a;border-color:#39516a;color:#d9eee9}
+html[data-theme="dark"] .project-action-primary{background:#245f5a;border-color:#39877a;color:#fff}
+html[data-theme="dark"] .filter-button{color:#b6c7db}
+html[data-theme="dark"] .contact-section{background:#101d30}
+html[data-theme="dark"] .company-logo{background:#fff}
+html[data-theme="dark"] .impact-section::before,html[data-theme="dark"] .impact-section::after,html[data-theme="dark"] .recognition-section::before,html[data-theme="dark"] .recognition-section::after{border-color:rgba(111,217,198,.13)}
+
+/* The portrait stays still. Rings and a small satellite move around it. */
+.planetary-system{height:min(43vw,500px);min-height:420px;position:relative;isolation:isolate}
+.planetary-system::before{
+  clip-path:none;inset:2%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(65,145,160,.25),transparent 65%);z-index:-2
+}
+.planetary-system .visual-grid{z-index:-1;opacity:.7}
+.planetary-system .portrait-placeholder{
+  left:32%;top:22%;width:36%;height:auto;aspect-ratio:1;
+  clip-path:none;border-radius:50%;border:2px solid #68cbbb;
+  box-shadow:0 0 0 6px rgba(90,197,179,.12),0 0 38px rgba(79,199,187,.27);
+  z-index:2;background:#20414c
+}
+.planetary-system .portrait-placeholder img{clip-path:none;object-position:50% 35%}
+.planetary-system .orbit{left:50%;top:46%;border:1px solid rgba(107,194,187,.37);pointer-events:none}
+.planetary-system .orbit-one{width:90%;height:70%;transform:translate(-50%,-50%) rotate(-24deg);animation:planet-ring 70s linear infinite}
+.planetary-system .orbit-two{width:72%;height:58%;transform:translate(-50%,-50%) rotate(30deg);animation:planet-ring 90s linear infinite reverse}
+.planetary-system .orbit-three{width:52%;height:45%;transform:translate(-50%,-50%) rotate(-12deg);border-color:rgba(155,137,221,.4)}
+.planetary-system .orbit-one::after{content:"";position:absolute;width:7px;height:7px;top:10%;left:16%;border-radius:50%;background:#81e0d0;box-shadow:0 0 12px #65d5c4}
+@keyframes planet-ring{from{transform:translate(-50%,-50%) rotate(-24deg)}to{transform:translate(-50%,-50%) rotate(336deg)}}
+.planet-link{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:54px;padding:4px;border-radius:8px}
+.planet-ball{display:block;width:25px;height:25px;border-radius:50%;box-shadow:inset -5px -5px 8px #0005,0 0 14px #6ec8ba55}
+.planet-label{font:500 11px var(--sans);color:var(--space-ink);background:var(--space-bg);border:1px solid var(--space-line);padding:3px 6px;border-radius:10px;white-space:nowrap}
+.planet-about{left:7%;top:22%}.planet-about .planet-ball{background:radial-gradient(circle at 30% 25%,#b5ffe7,#2d9d91 55%,#15545a)}
+.planet-experience{right:1%;top:15%}.planet-experience .planet-ball{background:radial-gradient(circle at 30% 25%,#e5c6ff,#8769ca 55%,#473274)}
+.planet-projects{right:7%;bottom:12%}.planet-projects .planet-ball{background:radial-gradient(circle at 30% 25%,#ffd5a2,#bd7555 55%,#663c50)}
+.planet-recognition{left:12%;bottom:10%}.planet-recognition .planet-ball{background:radial-gradient(circle at 30% 25%,#b2dcff,#5089d0 55%,#253d78)}
+.planet-link:hover .planet-ball,.planet-link:focus-visible .planet-ball{box-shadow:inset -5px -5px 8px #0005,0 0 20px #83e3d9}
+.planet-link:focus-visible,.theme-toggle:focus-visible{outline:2px solid var(--space-accent);outline-offset:3px}
+html[data-theme="dark"] .planetary-system::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+  background-image:radial-gradient(1px 1px at 12% 17%,#bddce9 95%,transparent),radial-gradient(1.5px 1.5px at 75% 37%,#91b1d3 95%,transparent),radial-gradient(1px 1px at 42% 81%,#9bc9d6 95%,transparent);
+  background-size:95px 89px,147px 123px,113px 137px
+}
+@media(max-width:600px){
+  .site-header{gap:10px}
+  .theme-toggle{padding:6px 9px}
+  .header-cta{margin-left:auto;margin-right:0}
+  .planetary-system{height:340px;min-height:340px;margin:20px 0 0}
+  .planetary-system .portrait-placeholder{width:36%;left:32%;top:25%}
+  .planet-ball{width:21px;height:21px}
+  .planet-label{font-size:10px}
+}
+@media(max-width:360px){.header-cta{display:none}.theme-toggle{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.planetary-system .orbit{animation:none}}

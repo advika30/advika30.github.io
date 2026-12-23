@@ -60,6 +60,15 @@ window.portfolioData = {
   ],
   projects: [
     {
+      name: "RapidFlare Product Advisor", label: "Forward deployed engineering demo", category: "AI systems", year: "2026",
+      description: "Turns electronics datasheets into a searchable Excel catalog. A ChatGPT product advisor answers sales questions with PDF and page references.",
+      outcome: "Python handles extraction and validation, with clear citations and explicit gaps when the source lacks an answer.",
+      stack: ["Python", "Excel", "ChatGPT", "PDF extraction"],
+      note: "Product catalog and advisor demo",
+      url: "https://github.com/advika30/rapidflare-fde-demo",
+      demoUrl: "https://www.loom.com/share/04d2f4ea31a747358f896c71db901b16"
+    },
+    {
       name: "Bosch Product Assistant", label: "LangChain product catalog assistant", category: "AI systems", year: "2026",
       description: "A LangChain agent that searches a mock Bosch product catalog using structured filters and answers product, compatibility, and replacement questions.",
       outcome: "Combines typed catalog tools, SQLite retrieval, clarification behavior, and repeatable answer evaluations in a Streamlit demo.",
